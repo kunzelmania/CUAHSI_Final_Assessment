@@ -7,6 +7,13 @@
 - All packages installed in the `open-water-data` environment provided by CUAHSI for this course.
 - The `pyarrow` package, for reading and writing .parquet files to and from a cache to limit server requests and preserve version history.
 
+These are pinned in [`pixi.toml`](pixi.toml) and [`pixi.lock`](pixi.lock) (Windows, Linux, and macOS). With [pixi](https://pixi.sh) installed, run from the repo root:
+```
+pixi install        # recreate the exact environment from pixi.lock
+pixi run lab        # open the notebook in JupyterLab
+```
+Other tasks: `pixi run run-notebook` runs the notebook top to bottom, and `pixi run install-kernel` registers the environment as a Jupyter kernel. In VS Code, you can also pick `.pixi/envs/default` as the notebook's kernel.
+
 ## Figure
 The figure produced by running the code in the Jupyter notebook displays the change in water surface elevation relative to the first observation of the specified time frame.
 - Based on the visualized data, it appears that SWOT tracks changes in water surface elevation fairly accurately, although less precisely and consistently than the USGS gage. Observations where the reach quality is degraded are typically less accurate than those where the reach quality is suspect. 

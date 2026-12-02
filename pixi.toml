@@ -1,0 +1,56 @@
+[workspace]
+authors = ["Hunter Kunzelmann <hkunzelmann@limno.com>"]
+channels = ['conda-forge']
+name = "final_assessment"
+description = "CUAHSI Open Water Data final assessment (Option 4B): SWOT vs. USGS gage. Converted from CUAHSI environment.yml (open-water-data)."
+platforms = ['win-64', 'linux-64', 'osx-64', 'osx-arm64']
+version = "0.1.0"
+
+[tasks]
+lab = { cmd = "jupyter lab src/Kunzelmann_Final-Assessment.ipynb", description = "Open the notebook in JupyterLab" }
+run-notebook = { cmd = "jupyter nbconvert --to notebook --execute --inplace src/Kunzelmann_Final-Assessment.ipynb", description = "Execute the notebook top to bottom, in place" }
+install-kernel = { cmd = "python -m ipykernel install --user --name final-assessment --display-name \"Python (final_assessment pixi)\"", description = "Register this environment as a Jupyter kernel (e.g. for VS Code)" }
+
+[dependencies]
+python = "3.14.*"
+earthaccess = "*"
+xarray = "*"
+netcdf4 = "*"
+h5netcdf = "*"
+rioxarray = "*"
+numpy = "*"
+libblas = { version = "*", build = "*openblas" }  # OpenBLAS, not MKL: MKL 2026.1 + llvm-openmp crashes numpy matmul on Windows
+pandas = "*"
+geopandas = "*"
+shapely = "*"
+pyproj = "*"
+requests = "*"
+matplotlib = "*"
+pynhd = ">=0.19"
+h5py = "*"
+zarr = ">=3"
+kerchunk = "*"
+fsspec = "*"
+gcsfs = "*"
+s3fs = "*"
+ujson = "*"
+dask = "*"
+nest-asyncio = "*"
+pytables = "*"
+pint = "*"
+pyarrow = "*"
+google-cloud-storage = "*"
+beautifulsoup4 = "*"
+aiohttp = "*"
+aiofiles = "*"
+adlfs = "*"
+planetary-computer = "*"
+dataretrieval = ">=1.4"
+ipykernel = "*"
+jupyterlab = "*"
+ipywidgets = "*"
+pip = "*"
+
+[pypi-dependencies]
+hydrotools-nwm-client = "*"
+nwmurl = "*"
