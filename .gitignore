@@ -1,4 +1,7 @@
-/tmp
+# cache and output files
+/tmp/*
+/out/*
+
 # pixi environments
 .pixi/*
 !.pixi/config.toml
