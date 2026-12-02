@@ -1,6 +1,6 @@
 # cache and output files
-/tmp/*
-/out/*
+/cache/*
+/output/*
 
 # pixi environments
 .pixi/*

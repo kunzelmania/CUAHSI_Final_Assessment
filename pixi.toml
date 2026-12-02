@@ -50,6 +50,7 @@ ipykernel = "*"
 jupyterlab = "*"
 ipywidgets = "*"
 pip = "*"
+jupytext = ">=1.19.7,<2"
 
 [pypi-dependencies]
 hydrotools-nwm-client = "*"
